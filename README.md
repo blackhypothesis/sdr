@@ -1,1 +1,99 @@
 # SDR
+
+## Add Fobos SDR to the udev rules
+On the host system add this file and reload the udev rules.
+File: /etc/udev/rules.d/fobos-sdr.rules
+```
+#
+# Fobos SDR project
+# V.T.
+# LGPL
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+
+# original Fobos SDR
+SUBSYSTEMS=="usb", ATTRS{idVendor}=="16d0", ATTRS{idProduct}=="132e", MODE="0660", GROUP="plugdev"
+```
+Then run
+```bash
+sudo udevadm control --reload-rules
+sudo udevadm trigger
+```
+
+## Run Docker Container
+```bash
+docker run --rm --privileged -it blackhypothesis/fedora-sdr-build:latest bash
+```
+
+## Check USB Devices
+```
+lsusb | grep Fobos
+```
+The Fobos SDR device should be listed.
+```
+Bus 002 Device 005: ID 16d0:132e MCS Fobos SDR
+```
+
+## Test Fobos SDR
+```
+cd /root/libfobos/build
+./fobos_devinfo
+```
+This should give information about the Fobos SDR.
+```
+Fobos SDR get device info test app
+API Info lib: 2.4.1 Jun 10 2026 06:01:34 drv: libusb
+found devices: 1
+  dev# 0  A1D610000363
+    hw_revision:  3.0.0
+    fw_version:   2.1.0 Jun 28 2024 14:58:12
+    manufacturer: RigExpert
+    product:      Fobos SDR
+    serial:       A1D610000363
+```
+
+## Capture Some Events
+```
+./fobos_recorder
+```
+The File `rx.iq.wav` should be created in the same directory.
+
+## Display The Content Of fx.iq.wav With rtl_433
+```
+rtl_433 -r CU8:rx.iq.wav
+```
+
+
+
+```
+dnf install rtl_433
+dnf install SoapySDR
+dnf install cmake 
+dnf install gcc 
+dnf install g++
+dnf install libusb1-devel
+dnf install soapysdr 
+
+dnf install python-numpy
+dnf install swig 
+```
+
+```
+drwxr-xr-x. 1 marcel marcel 264 Jun  9 14:14 libfobos
+drwxr-xr-x. 1 marcel marcel 248 Jun  9 16:24 libfobos-sdr-agile
+drwxr-xr-x. 1 marcel marcel 350 Jun  9 14:38 rtl_433
+drwxr-xr-x. 1 marcel marcel 362 Jun  9 16:20 SoapyFobosSDR
+drwxr-xr-x. 1 marcel marcel 334 Jun  9 15:26 SoapySDR
+```
