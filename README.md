@@ -75,7 +75,46 @@ The File `rx.iq.wav` should be created in the same directory.
 rtl_433 -r CU8:rx.iq.wav
 ```
 
+## SoapySDR
+```
+LD_LIBRARY_PATH=/usr/local/lib64 SoapySDRUtil --info
+LD_LIBRARY_PATH=/usr/local/lib64 /root/SoapySDR/build/apps/SoapySDRUtil --info
+```
+Output:
+```
+######################################################
+##     Soapy SDR -- the SDR abstraction library     ##
+######################################################
 
+Lib Version: v0.8.1-g1551ea0d
+API Version: v0.8.200
+ABI Version: v0.8-3
+Install root: /usr/local
+Search path:  /usr/local/lib64/SoapySDR/modules0.8-3
+Module found: /usr/local/lib64/SoapySDR/modules0.8-3/libFobosSDRSupport.so (1e2a33b)
+Available factories... fobos
+Available converters...
+ -  CF32 -> [CF32, CS16, CS8, CU16, CU8]
+ -  CS16 -> [CF32, CS16, CS8, CU16, CU8]
+ -  CS32 -> [CS32]
+ -   CS8 -> [CF32, CS16, CS8, CU16, CU8]
+ -  CU16 -> [CF32, CS16, CS8]
+ -   CU8 -> [CF32, CS16, CS8]
+ -   F32 -> [F32, S16, S8, U16, U8]
+ -   S16 -> [F32, S16, S8, U16, U8]
+ -   S32 -> [S32]
+ -    S8 -> [F32, S16, S8, U16, U8]
+ -   U16 -> [F32, S16, S8]
+ -    U8 -> [F32, S16, S8]
+```
+
+
+## SDR++
+
+dnf install glfw glfw-devel
+dnf install fftw fftw-devel
+dnf install volk volk-devel
+dnf install libzstd libzstd-devel
 
 ```
 dnf install rtl_433

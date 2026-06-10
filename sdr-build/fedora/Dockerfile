@@ -12,6 +12,34 @@ WORKDIR /root/libfobos/build
 RUN cmake ..
 RUN make
 RUN make install 
-RUN udevadm control --reload-rules
-RUN udevadm trigger
 
+WORKDIR /root
+RUN git clone https://github.com/pothosware/SoapySDR.git
+WORKDIR /root/SoapySDR
+RUN mkdir build
+WORKDIR /root/SoapySDR/build
+RUN cmake ..
+RUN make
+RUN make install
+
+WORKDIR /root
+RUN git clone https://github.com/rigexpert/libfobos-sdr-agile.git
+WORKDIR /root/libfobos-sdr-agile
+RUN sed -i 's/scan->wavs + channel/\*(scan->wavs + channel)/g' eval/fobos_sdr_scanner_main.c
+RUN mkdir build
+WORKDIR /root/libfobos-sdr-agile/build
+RUN cmake ..
+RUN make
+RUN make install
+
+
+WORKDIR /root
+RUN git clone https://github.com/rigexpert/SoapyFobosSDR.git
+WORKDIR /root/SoapyFobosSDR
+RUN mkdir build
+WORKDIR /root/SoapyFobosSDR/build
+RUN cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
+RUN make
+RUN make install
+
+WORKDIR /root
