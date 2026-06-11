@@ -1,5 +1,8 @@
 # SDR
 
+## Fobos SDR
+https://deepwiki.com/rigexpert
+
 ## Add Fobos SDR to the udev rules
 On the host system add this file and reload the udev rules.
 File: /etc/udev/rules.d/fobos-sdr.rules
@@ -77,6 +80,8 @@ rtl_433 -r CU8:rx.iq.wav
 
 ## SoapySDR
 ```
+LD_LIBRARY_PATH=/usr/local/lib64 SoapySDRUtil --find
+
 LD_LIBRARY_PATH=/usr/local/lib64 SoapySDRUtil --info
 LD_LIBRARY_PATH=/usr/local/lib64 /root/SoapySDR/build/apps/SoapySDRUtil --info
 ```
@@ -108,31 +113,36 @@ Available converters...
  -    U8 -> [F32, S16, S8]
 ```
 
+```
+LD_LIBRARY_PATH=/usr/local/lib64 SoapySDRUtil --probe="driver=fobos"
+```
 
 ## SDR++
-
+```
 dnf install glfw glfw-devel
 dnf install fftw fftw-devel
 dnf install volk volk-devel
 dnf install libzstd libzstd-devel
-
-```
-dnf install rtl_433
-dnf install SoapySDR
-dnf install cmake 
-dnf install gcc 
-dnf install g++
-dnf install libusb1-devel
-dnf install soapysdr 
-
-dnf install python-numpy
-dnf install swig 
 ```
 
+Wasn't able to build it!
+
+## gr-rigexpert https://github.com/rigexpert/gr-rigexpert.git
+
+### mpir 
+dnf install autoreconf aclocal
+./autogen.sh
+
+Wasn't able to build it!
+
+## rx_sdr
+dnf install gr-osmosdr (not sure if it is needed)
+
+
+## SDRangel
 ```
-drwxr-xr-x. 1 marcel marcel 264 Jun  9 14:14 libfobos
-drwxr-xr-x. 1 marcel marcel 248 Jun  9 16:24 libfobos-sdr-agile
-drwxr-xr-x. 1 marcel marcel 350 Jun  9 14:38 rtl_433
-drwxr-xr-x. 1 marcel marcel 362 Jun  9 16:20 SoapyFobosSDR
-drwxr-xr-x. 1 marcel marcel 334 Jun  9 15:26 SoapySDR
+dnf install sdrangel
 ```
+https://koji.fedoraproject.org/koji/buildinfo?buildID=2930077
+
+

@@ -42,4 +42,12 @@ RUN cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..
 RUN make
 RUN make install
 
+
+
+WORKDIR /root
+RUN git clone https://github.com/rxseger/rx_tools.git
+WORKDIR /root/rx_tools
+RUN cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 .
+RUN make
+
 WORKDIR /root
